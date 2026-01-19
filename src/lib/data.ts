@@ -1,7 +1,7 @@
 import type { MedicineListing, MedicineOrder } from './definitions';
 import { PlaceHolderImages } from './placeholder-images';
 
-const getImage = (id: string) => PlaceHolderImages.find(img => img.id === id)?.imageUrl || 'https://picsum.photos/seed/default/600/400';
+const getImage = (id: string) => PlaceHolderImages.find(img => img.id === id)?.imageUrl || 'https://images.unsplash.com/photo-1628771065518-1d82f326d4d7?q=80&w=1080';
 
 export const mockMedicineListings: MedicineListing[] = [
   {

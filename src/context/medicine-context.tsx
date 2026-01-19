@@ -78,14 +78,8 @@ export function MedicineProvider({ children }: { children: React.ReactNode }) {
 
   const addMedicine = (newMedicineData: NewMedicineInput) => {
     setMedicines(prevMedicines => {
-        const usedImageUrls = prevMedicines.map(m => m.imageUrl);
-        const availableImages = PlaceHolderImages.filter(img => !usedImageUrls.includes(img.imageUrl));
-        let randomImage;
-        if (availableImages.length > 0) {
-            randomImage = availableImages[Math.floor(Math.random() * availableImages.length)];
-        } else {
-            randomImage = { imageUrl: `https://picsum.photos/seed/${Math.random()}/600/400`, imageHint: 'medicine box' };
-        }
+        // Pick a random image from the placeholder list for any new medicine.
+        const randomImage = PlaceHolderImages[Math.floor(Math.random() * PlaceHolderImages.length)];
 
         const newMedicine: MedicineListing = {
             id: `med-${Date.now()}`,
@@ -95,9 +89,8 @@ export function MedicineProvider({ children }: { children: React.ReactNode }) {
             price: newMedicineData.price || 0,
             imageUrl: randomImage.imageUrl,
             imageHint: randomImage.imageHint,
-            verificationStatus: 'verified', // As per previous request
-            listedBy: 'User', // Simulate current user
-            // The form gives DD/MM/YYYY, convert to ISO string
+            verificationStatus: 'verified',
+            listedBy: 'User',
             expiryDate: new Date(newMedicineData.expiryDate.split('/').reverse().join('-')).toISOString(),
         };
         return [newMedicine, ...prevMedicines];
