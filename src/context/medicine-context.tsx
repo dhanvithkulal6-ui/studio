@@ -30,6 +30,51 @@ const MedicineContext = React.createContext<MedicineContextType | undefined>(und
 export function MedicineProvider({ children }: { children: React.ReactNode }) {
   const [medicines, setMedicines] = React.useState<MedicineListing[]>(mockMedicineListings);
   const [orders, setOrders] = React.useState<MedicineOrder[]>(mockMedicineOrders);
+  const [isLoaded, setIsLoaded] = React.useState(false);
+
+  // On mount (client-side only), load data from localStorage
+  React.useEffect(() => {
+    try {
+      const storedMedicines = localStorage.getItem('medicines');
+      // If we have data in localStorage, parse and use it
+      if (storedMedicines) {
+        setMedicines(JSON.parse(storedMedicines));
+      }
+      
+      const storedOrders = localStorage.getItem('orders');
+      if (storedOrders) {
+        setOrders(JSON.parse(storedOrders));
+      }
+    } catch (error) {
+      console.error("Failed to load data from localStorage", error);
+      // If there's an error (e.g., corrupted data), we'll just use the mock data.
+    }
+    // Mark as loaded so we can start persisting changes
+    setIsLoaded(true);
+  }, []);
+
+  // Persist medicines to localStorage whenever they change
+  React.useEffect(() => {
+    // Only save to localStorage after initial load is complete
+    if (isLoaded) {
+        try {
+            localStorage.setItem('medicines', JSON.stringify(medicines));
+        } catch (error) {
+            console.error("Failed to save medicines to localStorage", error);
+        }
+    }
+  }, [medicines, isLoaded]);
+
+  // Persist orders to localStorage whenever they change
+  React.useEffect(() => {
+    if (isLoaded) {
+        try {
+            localStorage.setItem('orders', JSON.stringify(orders));
+        } catch (error) {
+            console.error("Failed to save orders to localStorage", error);
+        }
+    }
+  }, [orders, isLoaded]);
 
   const addMedicine = (newMedicineData: NewMedicineInput) => {
     setMedicines(prevMedicines => {
@@ -43,7 +88,7 @@ export function MedicineProvider({ children }: { children: React.ReactNode }) {
         }
 
         const newMedicine: MedicineListing = {
-            id: (prevMedicines.length + 1).toString(),
+            id: `med-${Date.now()}`,
             name: newMedicineData.name,
             batchNumber: newMedicineData.batchNumber,
             packagingStatus: newMedicineData.packagingStatus,
@@ -61,7 +106,7 @@ export function MedicineProvider({ children }: { children: React.ReactNode }) {
 
   const addOrder = (newOrderData: NewOrderInput) => {
     const newOrder: MedicineOrder = {
-        id: `req${orders.length + 1}`,
+        id: `req-${Date.now()}`,
         medicineName: newOrderData.medicineName,
         quantity: newOrderData.quantity,
         orderDate: new Date().toISOString(),
