@@ -1,8 +1,8 @@
 'use client';
 
 import * as React from 'react';
-import type { MedicineListing } from '@/lib/definitions';
-import { mockMedicineListings } from '@/lib/data';
+import type { MedicineListing, MedicineOrder } from '@/lib/definitions';
+import { mockMedicineListings, mockMedicineOrders } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 type NewMedicineInput = {
@@ -13,15 +13,23 @@ type NewMedicineInput = {
     price?: number;
 };
 
+type NewOrderInput = {
+    medicineName: string;
+    quantity: number;
+};
+
 type MedicineContextType = {
   medicines: MedicineListing[];
   addMedicine: (medicine: NewMedicineInput) => void;
+  orders: MedicineOrder[];
+  addOrder: (order: NewOrderInput) => void;
 };
 
 const MedicineContext = React.createContext<MedicineContextType | undefined>(undefined);
 
 export function MedicineProvider({ children }: { children: React.ReactNode }) {
   const [medicines, setMedicines] = React.useState<MedicineListing[]>(mockMedicineListings);
+  const [orders, setOrders] = React.useState<MedicineOrder[]>(mockMedicineOrders);
 
   const addMedicine = (newMedicineData: NewMedicineInput) => {
     setMedicines(prevMedicines => {
@@ -51,8 +59,19 @@ export function MedicineProvider({ children }: { children: React.ReactNode }) {
     });
   };
 
+  const addOrder = (newOrderData: NewOrderInput) => {
+    const newOrder: MedicineOrder = {
+        id: `req${orders.length + 1}`,
+        medicineName: newOrderData.medicineName,
+        quantity: newOrderData.quantity,
+        orderDate: new Date().toISOString(),
+        status: 'Pending Approval',
+    };
+    setOrders(prevOrders => [newOrder, ...prevOrders]);
+  };
+
   return (
-    <MedicineContext.Provider value={{ medicines, addMedicine }}>
+    <MedicineContext.Provider value={{ medicines, addMedicine, orders, addOrder }}>
       {children}
     </MedicineContext.Provider>
   );

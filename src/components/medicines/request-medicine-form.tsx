@@ -17,6 +17,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import type { MedicineListing } from '@/lib/definitions';
+import { useMedicines } from '@/context/medicine-context';
 
 const requestFormSchema = z.object({
   customerName: z.string().min(1, "Name is required."),
@@ -31,6 +32,7 @@ type RequestFormValues = z.infer<typeof requestFormSchema>;
 
 export function RequestMedicineForm({ medicine, onFinished }: { medicine: MedicineListing, onFinished: () => void }) {
   const { toast } = useToast();
+  const { addOrder } = useMedicines();
   const form = useForm<RequestFormValues>({
     resolver: zodResolver(requestFormSchema),
     defaultValues: {
@@ -43,7 +45,10 @@ export function RequestMedicineForm({ medicine, onFinished }: { medicine: Medici
   });
 
   function onSubmit(data: RequestFormValues) {
-    console.log(data);
+    addOrder({
+      medicineName: medicine.name,
+      quantity: data.quantity,
+    });
     toast({
       title: "Request Submitted!",
       description: `Your request for ${medicine.name} has been submitted.`,

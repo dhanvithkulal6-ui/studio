@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/table"
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { mockMedicineOrders } from "@/lib/data"
+import { useMedicines } from "@/context/medicine-context";
 import { cn } from "@/lib/utils";
 import { format, parseISO, addHours } from "date-fns";
 import type { MedicineOrder } from "@/lib/definitions";
@@ -44,6 +44,7 @@ function getStatusVariant(status: MedicineOrder['status']): "default" | "seconda
 }
 
 export default function OrdersPage() {
+  const { orders } = useMedicines();
   const [isMounted, setIsMounted] = React.useState(false);
 
   React.useEffect(() => {
@@ -72,7 +73,7 @@ export default function OrdersPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {mockMedicineOrders.map((order) => {
+            {orders.map((order) => {
               const orderDate = parseISO(order.orderDate);
               const expectedDelivery = addHours(orderDate, 24);
 
