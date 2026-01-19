@@ -15,7 +15,7 @@ import { useMedicines } from "@/context/medicine-context";
 import { cn } from "@/lib/utils";
 import { format, parseISO, addHours } from "date-fns";
 import type { MedicineOrder } from "@/lib/definitions";
-import { Truck } from 'lucide-react';
+import { Truck, Clock, CheckCircle, PackageCheck, XCircle } from 'lucide-react';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -41,6 +41,23 @@ function getStatusVariant(status: MedicineOrder['status']): "default" | "seconda
         default:
             return 'outline';
     }
+}
+
+const TrackingStep = ({ icon: Icon, title, date, isCompleted, isCurrent, isLast }: { icon: React.ElementType, title: string, date: string | null, isCompleted: boolean, isCurrent: boolean, isLast: boolean }) => {
+    return (
+        <div className="flex gap-4">
+            <div className="flex flex-col items-center">
+                <div className={cn("flex h-10 w-10 items-center justify-center rounded-full", isCompleted || isCurrent ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground")}>
+                    <Icon className="h-5 w-5" />
+                </div>
+                {!isLast && <div className={cn("w-0.5 flex-1", isCompleted ? 'bg-primary' : 'bg-muted')}></div>}
+            </div>
+            <div className="pt-1.5 flex-grow">
+                <p className={cn("font-medium", isCurrent && "text-primary")}>{title}</p>
+                {date && <p className="text-sm text-muted-foreground">{date}</p>}
+            </div>
+        </div>
+    )
 }
 
 export default function OrdersPage() {
@@ -76,28 +93,15 @@ export default function OrdersPage() {
             {orders.map((order) => {
               const orderDate = parseISO(order.orderDate);
               const expectedDelivery = addHours(orderDate, 24);
+              
+              const allSteps = [
+                  { name: 'Pending Approval', date: order.orderDate, icon: Clock, status: 'Pending Approval' },
+                  { name: 'Approved', date: addHours(orderDate, 2).toISOString(), icon: CheckCircle, status: 'Approved' },
+                  { name: 'Out for Delivery', date: addHours(orderDate, 8).toISOString(), icon: Truck, status: 'Out for Delivery' },
+                  { name: 'Delivered', date: addHours(orderDate, 18).toISOString(), icon: PackageCheck, status: 'Delivered' },
+              ];
 
-              let trackingMessage = '';
-              switch (order.status) {
-                  case 'Pending Approval':
-                      trackingMessage = 'Your order is currently pending approval by a pharmacist. You will be notified once it is approved.';
-                      break;
-                  case 'Approved':
-                      trackingMessage = `Your order for ${order.medicineName} has been approved. It is being prepared for dispatch and is expected to be delivered on ${isMounted ? format(expectedDelivery, 'MMMM d, yyyy') : '...'}.`;
-                      break;
-                  case 'Out for Delivery':
-                      trackingMessage = `Your medicine is out for delivery! It is expected to arrive today at your registered address. Our delivery partner will contact you shortly.`;
-                      break;
-                  case 'Delivered':
-                      const deliveryDate = addHours(orderDate, 18); // Simulate delivery time
-                      trackingMessage = `Your order was successfully delivered on ${isMounted ? format(deliveryDate, 'MMMM d, yyyy, h:mm a') : '...'}. We hope you are feeling better.`;
-                      break;
-                  case 'Rejected':
-                      trackingMessage = 'Unfortunately, your order was rejected. Please check your notifications for more details or contact support.';
-                      break;
-                  default:
-                      trackingMessage = 'No tracking information available at this moment.';
-              }
+              const currentStatusIndex = allSteps.findIndex(step => step.status === order.status);
 
               return (
               <TableRow key={order.id}>
@@ -125,11 +129,36 @@ export default function OrdersPage() {
                       </AlertDialogTrigger>
                       <AlertDialogContent>
                         <AlertDialogHeader>
-                          <AlertDialogTitle>Delivery Status: {order.status}</AlertDialogTitle>
+                          <AlertDialogTitle>Track Order: #{order.id.slice(-6)}</AlertDialogTitle>
                           <AlertDialogDescription>
-                            {trackingMessage}
+                            {order.quantity} x {order.medicineName}
                           </AlertDialogDescription>
                         </AlertDialogHeader>
+
+                        <div className="py-4">
+                            {order.status === 'Rejected' ? (
+                                <div className="flex flex-col items-center gap-4 text-center">
+                                    <XCircle className="h-16 w-16 text-destructive" />
+                                    <p className="font-semibold text-lg">Order Rejected</p>
+                                    <p className="text-muted-foreground text-sm">Unfortunately, your order could not be fulfilled at this time. Please contact support for more information.</p>
+                                </div>
+                            ) : (
+                                <div className="flex flex-col">
+                                    {allSteps.map((step, index) => (
+                                        <TrackingStep
+                                            key={step.name}
+                                            icon={step.icon}
+                                            title={step.name}
+                                            date={index <= currentStatusIndex && isMounted ? format(parseISO(step.date), 'MMM d, h:mm a') : null}
+                                            isCompleted={index < currentStatusIndex}
+                                            isCurrent={index === currentStatusIndex}
+                                            isLast={index === allSteps.length - 1}
+                                        />
+                                    ))}
+                                </div>
+                            )}
+                        </div>
+
                         <AlertDialogFooter>
                           <AlertDialogAction>Close</AlertDialogAction>
                         </AlertDialogFooter>
