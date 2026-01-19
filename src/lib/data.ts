@@ -93,6 +93,13 @@ export const mockMedicineOrders: MedicineOrder[] = [
         quantity: 2,
     },
     {
+        id: 'req5',
+        medicineName: 'Ibuprofen 200mg',
+        orderDate: new Date(new Date().setDate(new Date().getDate() - 1)).toISOString(),
+        status: 'Out for Delivery',
+        quantity: 1,
+    },
+    {
         id: 'req3',
         medicineName: 'Metformin 500mg',
         orderDate: new Date(new Date().setDate(new Date().getDate() - 2)).toISOString(),

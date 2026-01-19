@@ -1,11 +1,16 @@
 import {
   Card,
   CardContent,
+  CardDescription,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
 import { CircleCheck, Clock, PackageOpen, Truck } from 'lucide-react';
 import type { Metadata } from 'next';
+import { mockMedicineListings, mockMedicineOrders } from '@/lib/data';
+import { MedicineCard } from '@/components/medicines/medicine-card';
+import { Button } from '@/components/ui/button';
+import { format, parseISO } from 'date-fns';
 
 export const metadata: Metadata = {
     title: 'Dashboard | LifeCare Hub',
@@ -19,6 +24,9 @@ const stats = [
 ];
 
 export default function DashboardPage() {
+  const ordersOnTheWay = mockMedicineOrders.filter(order => order.status === 'Out for Delivery');
+  const availableMedicines = mockMedicineListings.filter(m => m.verificationStatus === 'verified').slice(0, 4);
+
   return (
     <div className="flex flex-col gap-8">
       <div>
@@ -47,13 +55,49 @@ export default function DashboardPage() {
 
       <Card>
           <CardHeader>
-              <CardTitle>Recent Activity</CardTitle>
+              <CardTitle>Track Your Delivery</CardTitle>
+              <CardDescription>Medicines that are on their way to you.</CardDescription>
           </CardHeader>
           <CardContent>
-              <p className="text-muted-foreground">No recent activity to show.</p>
-              {/* Future: Add a list/table of recent activities */}
+              {ordersOnTheWay.length > 0 ? (
+                  <div className="space-y-4">
+                      {ordersOnTheWay.map(order => (
+                          <div key={order.id} className="flex items-center justify-between p-4 rounded-lg border">
+                              <div>
+                                  <p className="font-medium">{order.medicineName}</p>
+                                  <p className="text-sm text-muted-foreground">Ordered on {format(parseISO(order.orderDate), 'MMMM d, yyyy')}</p>
+                              </div>
+                              <Button variant="outline" size="sm">
+                                  <Truck className="mr-2 h-4 w-4" />
+                                  Track Delivery
+                              </Button>
+                          </div>
+                      ))}
+                  </div>
+              ) : (
+                <p className="text-muted-foreground">You have no medicines on the way.</p>
+              )}
           </CardContent>
       </Card>
+      
+      <div>
+        <h2 className="text-2xl font-bold tracking-tight">Available Medicines</h2>
+        <p className="text-muted-foreground">
+          Recently listed medicines you can request.
+        </p>
+      </div>
+      
+      {availableMedicines.length > 0 ? (
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {availableMedicines.map((medicine) => (
+            <MedicineCard key={medicine.id} medicine={medicine} />
+          ))}
+        </div>
+      ) : (
+        <div className="text-center py-16">
+            <p className="text-muted-foreground">No medicines available for request right now.</p>
+        </div>
+      )}
     </div>
   );
 }
