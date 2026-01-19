@@ -25,6 +25,7 @@ const formSchema = z.object({
   batchNumber: z.string().min(1, "Batch number is required."),
   expiryDate: z.string().regex(/^\d{2}\/\d{2}\/\d{4}$/, "Date must be in DD/MM/YYYY format."),
   packagingStatus: z.string().min(3, "Packaging status is required."),
+  price: z.coerce.number().min(0, "Price must be a positive number.").optional(),
   medicinePhoto: z.any().refine(files => files?.length === 1, "A photo of the medicine is required."),
 });
 
@@ -39,6 +40,7 @@ export function NewMedicineForm() {
       batchNumber: "",
       expiryDate: "",
       packagingStatus: "",
+      price: 0.00,
     },
   });
 
@@ -113,6 +115,22 @@ export function NewMedicineForm() {
                         <FormControl>
                         <Input placeholder="e.g., Sealed, Unopened box" {...field} />
                         </FormControl>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
+                <FormField
+                    control={form.control}
+                    name="price"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>Price (Optional)</FormLabel>
+                        <FormControl>
+                        <Input type="number" placeholder="0.00" {...field} />
+                        </FormControl>
+                        <FormDescription>
+                            Enter a price to cover costs, or leave as 0 for a free donation.
+                        </FormDescription>
                         <FormMessage />
                     </FormItem>
                     )}

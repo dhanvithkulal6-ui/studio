@@ -8,6 +8,7 @@ export type MedicineListing = {
   imageHint: string;
   verificationStatus: 'verified' | 'pending' | 'rejected';
   listedBy: string;
+  price?: number;
 };
 
 export type User = {

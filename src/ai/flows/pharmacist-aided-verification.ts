@@ -19,7 +19,7 @@ const PharmacistAidedVerificationInputSchema = z.object({
     ),
   medicineDetails: z
     .string()
-    .describe('The details of the medicine, including name, batch number, expiry date, and packaging status.'),
+    .describe('The details of the medicine, including name, batch number, expiry date, packaging status, and price.'),
 });
 export type PharmacistAidedVerificationInput = z.infer<typeof PharmacistAidedVerificationInputSchema>;
 
@@ -46,6 +46,7 @@ const pharmacistAidedVerificationPrompt = ai.definePrompt({
   prompt: `You are an AI assistant helping licensed pharmacists to verify the authenticity and suitability of medicines for donation.
 
   Based on the provided image and details of the medicine, provide a suggestion on whether to approve or reject the listing. Include a justification for your suggestion.
+  Consider the price of the medicine when evaluating its suitability for a donation platform. A high price might be unusual.
 
   Medicine Details: {{{medicineDetails}}}
   Medicine Photo: {{media url=medicinePhotoDataUri}}

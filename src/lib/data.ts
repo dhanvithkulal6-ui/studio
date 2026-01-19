@@ -14,6 +14,7 @@ export const mockMedicineListings: MedicineListing[] = [
     imageHint: 'medicine pills',
     verificationStatus: 'verified',
     listedBy: 'Jane Doe',
+    price: 0,
   },
   {
     id: '2',
@@ -25,6 +26,7 @@ export const mockMedicineListings: MedicineListing[] = [
     imageHint: 'capsule bottle',
     verificationStatus: 'pending',
     listedBy: 'John Smith',
+    price: 5.00,
   },
   {
     id: '3',
@@ -36,6 +38,7 @@ export const mockMedicineListings: MedicineListing[] = [
     imageHint: 'blister pack',
     verificationStatus: 'pending',
     listedBy: 'Emily White',
+    price: 3.50,
   },
   {
     id: '4',
@@ -47,6 +50,7 @@ export const mockMedicineListings: MedicineListing[] = [
     imageHint: 'syrup bottle',
     verificationStatus: 'verified',
     listedBy: 'Michael Green',
+    price: 0,
   },
   {
     id: '5',
@@ -58,6 +62,7 @@ export const mockMedicineListings: MedicineListing[] = [
     imageHint: 'medicine box',
     verificationStatus: 'verified',
     listedBy: 'Sarah Johnson',
+    price: 12.00,
   },
   {
     id: '6',
@@ -69,6 +74,7 @@ export const mockMedicineListings: MedicineListing[] = [
     imageHint: 'pill bottle',
     verificationStatus: 'rejected',
     listedBy: 'David Brown',
+    price: 0,
   },
 ];
 

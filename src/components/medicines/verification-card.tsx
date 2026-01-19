@@ -45,7 +45,8 @@ export function VerificationCard({ medicine }: { medicine: MedicineListing }) {
 
             const formData = new FormData();
             formData.append('medicinePhotoDataUri', dataUri);
-            const details = `Name: ${medicine.name}, Batch: ${medicine.batchNumber}, Expires: ${format(parseISO(medicine.expiryDate), 'MM/dd/yyyy')}, Packaging: ${medicine.packagingStatus}`;
+            const priceString = medicine.price && medicine.price > 0 ? `$${medicine.price.toFixed(2)}` : 'Free';
+            const details = `Name: ${medicine.name}, Batch: ${medicine.batchNumber}, Expires: ${format(parseISO(medicine.expiryDate), 'MM/dd/yyyy')}, Packaging: ${medicine.packagingStatus}, Price: ${priceString}`;
             formData.append('medicineDetails', details);
 
             const result = await verifyMedicineAction(formData);
@@ -106,6 +107,7 @@ export function VerificationCard({ medicine }: { medicine: MedicineListing }) {
                     <p><strong>Batch:</strong> {medicine.batchNumber}</p>
                     <p><strong>Expires:</strong> {format(parseISO(medicine.expiryDate), 'MMMM yyyy')}</p>
                     <p><strong>Packaging:</strong> {medicine.packagingStatus}</p>
+                    <p><strong>Listed Price:</strong> {medicine.price && medicine.price > 0 ? `$${medicine.price.toFixed(2)}` : 'Free'}</p>
                 </div>
                 
                 {error && (

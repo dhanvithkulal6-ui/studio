@@ -48,7 +48,12 @@ export function MedicineCard({ medicine }: { medicine: MedicineListing }) {
         </div>
       </CardHeader>
       <CardContent className="flex-grow p-4 space-y-3">
-        <CardTitle className="text-lg font-bold leading-tight">{medicine.name}</CardTitle>
+        <div className="flex justify-between items-start gap-2">
+            <CardTitle className="text-lg font-bold leading-tight">{medicine.name}</CardTitle>
+            <div className="text-lg font-bold text-primary whitespace-nowrap">
+                {medicine.price && medicine.price > 0 ? `$${medicine.price.toFixed(2)}` : 'Free'}
+            </div>
+        </div>
         <div className="flex items-center text-sm text-muted-foreground gap-2">
             <span className={cn(isExpired ? 'text-destructive' : '')}>
                 Expires: {format(expiryDate, 'dd/MM/yyyy')}
