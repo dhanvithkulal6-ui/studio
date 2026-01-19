@@ -1,4 +1,4 @@
-import type { MedicineListing, MedicineRequest } from './definitions';
+import type { MedicineListing, MedicineOrder } from './definitions';
 import { PlaceHolderImages } from './placeholder-images';
 
 const getImage = (id: string) => PlaceHolderImages.find(img => img.id === id)?.imageUrl || 'https://picsum.photos/seed/default/600/400';
@@ -69,8 +69,7 @@ export const mockMedicineListings: MedicineListing[] = [
     name: 'Metformin 500mg',
     batchNumber: 'MET5544',
     expiryDate: new Date(new Date().setMonth(new Date().getMonth() + 18)).toISOString(),
-    storageConditions: 'Store below 30°C.',
-    packagingStatus: 'Open box, sealed blisters',
+    storageConditions: 'Open box, sealed blisters',
     imageUrl: getImage('metformin'),
     imageHint: 'pill bottle',
     verificationStatus: 'rejected',
@@ -78,32 +77,32 @@ export const mockMedicineListings: MedicineListing[] = [
   },
 ];
 
-export const mockMedicineRequests: MedicineRequest[] = [
+export const mockMedicineOrders: MedicineOrder[] = [
     {
         id: 'req1',
         medicineName: 'Paracetamol 500mg',
-        requestDate: new Date('2023-10-01').toISOString(),
+        orderDate: new Date('2023-10-01').toISOString(),
         status: 'Delivered',
         quantity: 1,
     },
     {
         id: 'req2',
         medicineName: 'Salbutamol Inhaler',
-        requestDate: new Date('2023-11-15').toISOString(),
+        orderDate: new Date('2023-11-15').toISOString(),
         status: 'Out for Delivery',
         quantity: 2,
     },
     {
         id: 'req3',
         medicineName: 'Metformin 500mg',
-        requestDate: new Date('2023-11-20').toISOString(),
+        orderDate: new Date('2023-11-20').toISOString(),
         status: 'Approved',
         quantity: 1,
     },
     {
         id: 'req4',
         medicineName: 'Omeprazole 20mg',
-        requestDate: new Date().toISOString(),
+        orderDate: new Date().toISOString(),
         status: 'Pending Approval',
         quantity: 1,
     },

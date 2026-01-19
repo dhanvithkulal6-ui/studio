@@ -45,7 +45,7 @@ const navItems = [
   { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
   { href: '/medicines', icon: Search, label: 'Find Medicine' },
   { href: '/medicines/list-new', icon: PlusCircle, label: 'List a Medicine' },
-  { href: '/requests', icon: ListOrdered, label: 'My Requests' },
+  { href: '/orders', icon: ListOrdered, label: 'My Orders' },
   { href: '/verification', icon: Stethoscope, label: 'Pharmacist Verification' },
   { href: '/support', icon: LifeBuoy, label: 'Support' },
 ];

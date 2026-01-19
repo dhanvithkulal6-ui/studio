@@ -18,10 +18,10 @@ export type User = {
     role: 'patient' | 'pharmacist' | 'admin';
 };
 
-export type MedicineRequest = {
+export type MedicineOrder = {
     id: string;
     medicineName: string;
     quantity: number;
-    requestDate: string;
+    orderDate: string;
     status: 'Pending Approval' | 'Approved' | 'Out for Delivery' | 'Delivered' | 'Rejected';
 };
