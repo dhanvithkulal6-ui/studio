@@ -4,7 +4,6 @@ import * as React from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { add } from 'date-fns';
 
 import { Button } from "@/components/ui/button";
 import {
@@ -17,19 +16,14 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from '../ui/card';
-import { DatePicker } from '../ui/date-picker';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
-
-const sixMonthsFromNow = add(new Date(), { months: 6 });
 
 const formSchema = z.object({
   name: z.string().min(3, "Medicine name must be at least 3 characters long."),
   batchNumber: z.string().min(1, "Batch number is required."),
-  expiryDate: z.date().min(sixMonthsFromNow, "Expiry date must be at least 6 months from now."),
-  storageConditions: z.string().min(5, "Storage conditions must be described."),
+  expiryDate: z.string().regex(/^\d{2}\/\d{2}\/\d{4}$/, "Date must be in DD/MM/YYYY format."),
   packagingStatus: z.string().min(3, "Packaging status is required."),
   medicinePhoto: z.any().refine(files => files?.length === 1, "A photo of the medicine is required."),
 });
@@ -43,7 +37,7 @@ export function NewMedicineForm() {
     defaultValues: {
       name: "",
       batchNumber: "",
-      storageConditions: "",
+      expiryDate: "",
       packagingStatus: "",
     },
   });
@@ -100,25 +94,12 @@ export function NewMedicineForm() {
                     control={form.control}
                     name="expiryDate"
                     render={({ field }) => (
-                    <FormItem className="flex flex-col">
+                    <FormItem>
                         <FormLabel>Expiry Date</FormLabel>
                         <FormControl>
-                            <DatePicker value={field.value} onSelect={field.onChange} />
+                            <Input placeholder="DD/MM/YYYY" {...field} />
                         </FormControl>
-                        <FormDescription>Must be at least 6 months from today.</FormDescription>
-                        <FormMessage />
-                    </FormItem>
-                    )}
-                />
-                <FormField
-                    control={form.control}
-                    name="storageConditions"
-                    render={({ field }) => (
-                    <FormItem>
-                        <FormLabel>Storage Conditions</FormLabel>
-                        <FormControl>
-                        <Textarea placeholder="e.g., Store in a cool, dry place." {...field} />
-                        </FormControl>
+                        <FormDescription>Please use DD/MM/YYYY format.</FormDescription>
                         <FormMessage />
                     </FormItem>
                     )}

@@ -19,7 +19,7 @@ const PharmacistAidedVerificationInputSchema = z.object({
     ),
   medicineDetails: z
     .string()
-    .describe('The details of the medicine, including name, batch number, expiry date, storage conditions, and packaging status.'),
+    .describe('The details of the medicine, including name, batch number, expiry date, and packaging status.'),
 });
 export type PharmacistAidedVerificationInput = z.infer<typeof PharmacistAidedVerificationInputSchema>;
 

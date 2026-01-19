@@ -3,9 +3,9 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/componen
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { MedicineListing } from '@/lib/definitions';
-import { Calendar, CheckCircle, Clock, XCircle } from 'lucide-react';
+import { CheckCircle, Clock, XCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { formatDistanceToNow, parseISO } from 'date-fns';
+import { format, parseISO } from 'date-fns';
 
 const statusInfo = {
   verified: {
@@ -33,7 +33,6 @@ export function MedicineCard({ medicine }: { medicine: MedicineListing }) {
 
   const expiryDate = parseISO(medicine.expiryDate);
   const isExpired = new Date() > expiryDate;
-  const expiresIn = formatDistanceToNow(expiryDate, { addSuffix: true });
 
   return (
     <Card className="flex flex-col">
@@ -51,9 +50,8 @@ export function MedicineCard({ medicine }: { medicine: MedicineListing }) {
       <CardContent className="flex-grow p-4 space-y-3">
         <CardTitle className="text-lg font-bold leading-tight">{medicine.name}</CardTitle>
         <div className="flex items-center text-sm text-muted-foreground gap-2">
-            <Calendar className="h-4 w-4" />
             <span className={cn(isExpired ? 'text-destructive' : '')}>
-                Expires {expiresIn}
+                Expires: {format(expiryDate, 'dd/MM/yyyy')}
             </span>
         </div>
          <Badge variant={badgeVariant} className="flex items-center gap-1.5 w-fit">

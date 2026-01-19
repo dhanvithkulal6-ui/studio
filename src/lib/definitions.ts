@@ -3,7 +3,6 @@ export type MedicineListing = {
   name: string;
   batchNumber: string;
   expiryDate: string;
-  storageConditions: string;
   packagingStatus: string;
   imageUrl: string;
   imageHint: string;
