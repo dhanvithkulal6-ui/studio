@@ -1,4 +1,4 @@
-import type { MedicineListing, MedicineOrder } from './definitions';
+import type { MedicineListing, MedicineOrder, Pharmacy } from './definitions';
 import { PlaceHolderImages } from './placeholder-images';
 import { subDays, subHours } from 'date-fns';
 
@@ -115,4 +115,31 @@ export const mockMedicineOrders: MedicineOrder[] = [
         status: 'Pending Approval',
         quantity: 1,
     },
+];
+
+export const mockPharmacies: Pharmacy[] = [
+  {
+    id: 'ph-1',
+    name: 'Wellness Pharmacy',
+    location: 'Mumbai, MH',
+    representative: 'Anjali Sharma',
+    imageUrl: getImage('pharmacy-1'),
+    imageHint: 'pharmacy interior',
+  },
+  {
+    id: 'ph-2',
+    name: 'City Health Center',
+    location: 'Delhi, DL',
+    representative: 'Vikram Singh',
+    imageUrl: getImage('pharmacy-2'),
+    imageHint: 'pharmacy store',
+  },
+  {
+    id: 'ph-3',
+    name: 'Community Care Pharma',
+    location: 'Bangalore, KA',
+    representative: 'Priya Rao',
+    imageUrl: getImage('pharmacy-3'),
+    imageHint: 'pharmacist counter',
+  }
 ];

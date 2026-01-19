@@ -25,3 +25,12 @@ export type MedicineOrder = {
     orderDate: string;
     status: 'Pending Approval' | 'Approved' | 'Out for Delivery' | 'Delivered' | 'Rejected';
 };
+
+export type Pharmacy = {
+  id: string;
+  name: string;
+  location: string;
+  representative: string;
+  imageUrl: string;
+  imageHint: string;
+};
