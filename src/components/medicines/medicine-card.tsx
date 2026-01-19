@@ -54,10 +54,12 @@ export function MedicineCard({ medicine }: { medicine: MedicineListing }) {
                 {medicine.price && medicine.price > 0 ? `₹${medicine.price.toFixed(2)}` : 'Free'}
             </div>
         </div>
-        <div className="flex items-center text-sm text-muted-foreground gap-2">
-            <span className={cn(isExpired ? 'text-destructive' : '')}>
+        <div className="space-y-1 text-sm text-muted-foreground">
+            <p className={cn(isExpired ? 'text-destructive' : '')}>
                 Expires: {format(expiryDate, 'dd/MM/yyyy')}
-            </span>
+            </p>
+            <p>Packaging: {medicine.packagingStatus}</p>
+            <p>Listed by: {medicine.listedBy}</p>
         </div>
          <Badge variant={badgeVariant} className="flex items-center gap-1.5 w-fit">
             <Icon className="h-3.5 w-3.5" />
