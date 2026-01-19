@@ -25,7 +25,27 @@ import type { MedicineListing } from '@/lib/definitions';
 const formSchema = z.object({
   name: z.string().min(3, "Medicine name must be at least 3 characters long."),
   batchNumber: z.string().min(1, "Batch number is required."),
-  expiryDate: z.string().regex(/^\d{2}\/\d{2}\/\d{4}$/, "Date must be in DD/MM/YYYY format."),
+  expiryDate: z.string()
+    .regex(/^\d{2}\/\d{2}\/\d{4}$/, "Date must be in DD/MM/YYYY format.")
+    .refine(val => {
+        const [day, month, year] = val.split('/').map(Number);
+        const date = new Date(year, month - 1, day);
+        return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day;
+    }, {
+        message: "Please enter a valid date."
+    })
+    .refine(val => {
+        const [day, month, year] = val.split('/').map(Number);
+        const expiry = new Date(year, month - 1, day);
+        
+        const sixMonthsFromNow = new Date();
+        sixMonthsFromNow.setHours(0, 0, 0, 0); // Start of today
+        sixMonthsFromNow.setMonth(sixMonthsFromNow.getMonth() + 6);
+
+        return expiry > sixMonthsFromNow;
+    }, {
+        message: "Expiry date must be at least 6 months from now."
+    }),
   packagingStatus: z.string().min(3, "Packaging status is required."),
   price: z.coerce.number().min(0, "Price must be a positive number.").optional(),
 });
@@ -100,7 +120,7 @@ export function EditMedicineForm({ medicine, onFinished }: { medicine: MedicineL
                   <FormControl>
                       <Input placeholder="DD/MM/YYYY" {...field} />
                   </FormControl>
-                  <FormDescription>Please use DD/MM/YYYY format.</FormDescription>
+                  <FormDescription>Must be at least 6 months from today. Use DD/MM/YYYY format.</FormDescription>
                   <FormMessage />
               </FormItem>
               )}
