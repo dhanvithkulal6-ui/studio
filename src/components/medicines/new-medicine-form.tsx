@@ -51,7 +51,7 @@ export function NewMedicineForm() {
         console.log(values);
         toast({
             title: "Medicine Listed!",
-            description: `${values.name} has been submitted for verification.`,
+            description: `${values.name} has been added to your inventory.`,
         });
         form.reset();
         // Reset file input manually
