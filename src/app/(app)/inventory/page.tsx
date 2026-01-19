@@ -30,7 +30,7 @@ export default function InventoryPage() {
       {userListings.length > 0 ? (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {userListings.map((medicine) => (
-            <MedicineCard key={medicine.id} medicine={medicine} />
+            <MedicineCard key={medicine.id} medicine={medicine} showActions={true} />
           ))}
         </div>
       ) : (

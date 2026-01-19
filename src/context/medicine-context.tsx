@@ -13,6 +13,16 @@ type NewMedicineInput = {
     price?: number;
 };
 
+type UpdateMedicineInput = {
+    id: string;
+    name: string;
+    batchNumber: string;
+    expiryDate: string; // DD/MM/YYYY
+    packagingStatus: string;
+    price?: number;
+};
+
+
 type NewOrderInput = {
     medicineName: string;
     quantity: number;
@@ -21,6 +31,8 @@ type NewOrderInput = {
 type MedicineContextType = {
   medicines: MedicineListing[];
   addMedicine: (medicine: NewMedicineInput) => void;
+  updateMedicine: (medicine: UpdateMedicineInput) => void;
+  deleteMedicine: (medicineId: string) => void;
   orders: MedicineOrder[];
   addOrder: (order: NewOrderInput) => void;
 };
@@ -97,6 +109,26 @@ export function MedicineProvider({ children }: { children: React.ReactNode }) {
     });
   };
 
+  const updateMedicine = (updatedMedicineData: UpdateMedicineInput) => {
+    setMedicines(prevMedicines =>
+      prevMedicines.map(m => {
+        if (m.id === updatedMedicineData.id) {
+          return {
+            ...m,
+            ...updatedMedicineData,
+            expiryDate: new Date(updatedMedicineData.expiryDate.split('/').reverse().join('-')).toISOString(),
+          };
+        }
+        return m;
+      })
+    );
+  };
+
+  const deleteMedicine = (medicineId: string) => {
+    setMedicines(prevMedicines => prevMedicines.filter(m => m.id !== medicineId));
+  };
+
+
   const addOrder = (newOrderData: NewOrderInput) => {
     const newOrder: MedicineOrder = {
         id: `req-${Date.now()}`,
@@ -109,7 +141,7 @@ export function MedicineProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <MedicineContext.Provider value={{ medicines, addMedicine, orders, addOrder }}>
+    <MedicineContext.Provider value={{ medicines, addMedicine, updateMedicine, deleteMedicine, orders, addOrder }}>
       {children}
     </MedicineContext.Provider>
   );
