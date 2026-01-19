@@ -149,7 +149,7 @@ export const mockPharmacies: Pharmacy[] = [
     name: 'Wellness Pharmacy',
     location: 'Mumbai, MH',
     representative: 'Anjali Sharma',
-    imageUrl: 'https://images.unsplash.com/photo-1576671081833-0935a2fe31a1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwaGFybWFjeXxlbnwwfHx8fDE3Njg4MzA5ODB8MA&ixlib=rb-4.1.0&q=80&w=1080',
+    imageUrl: getImage('pharmacy-1'),
     imageHint: 'pharmacy interior',
   },
   {
@@ -157,7 +157,7 @@ export const mockPharmacies: Pharmacy[] = [
     name: 'City Health Center',
     location: 'Delhi, DL',
     representative: 'Vikram Singh',
-    imageUrl: 'https://images.unsplash.com/photo-1629933010145-d85c88b64b58?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwaGFybWFjeSUyMHN0b3JlfGVufDB8fHx8MTc2ODgzMDk4MHww&ixlib=rb-4.1.0&q=80&w=1080',
+    imageUrl: getImage('pharmacy-2'),
     imageHint: 'pharmacy store',
   },
   {
@@ -165,7 +165,7 @@ export const mockPharmacies: Pharmacy[] = [
     name: 'Community Care Pharma',
     location: 'Bangalore, KA',
     representative: 'Priya Rao',
-    imageUrl: 'https://images.unsplash.com/photo-1588722135049-a1d1e4a1b023?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwaGFybWFjaXN0fGVufDB8fHx8MTc2ODgzMDk4MHww&ixlib=rb-4.1.0&q=80&w=1080',
+    imageUrl: getImage('pharmacy-3'),
     imageHint: 'pharmacist counter',
   }
 ];
