@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "paracetamol",
+      "description": "Box of paracetamol tablets",
+      "imageUrl": "https://images.unsplash.com/photo-1597068596627-717bd7124319?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtZWRpY2luZSUyMHBpbGxzfGVufDB8fHx8MTc2ODcyNDY5M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "medicine pills"
+    },
+    {
+      "id": "amoxicillin",
+      "description": "Bottle of amoxicillin capsules",
+      "imageUrl": "https://images.unsplash.com/photo-1763668331599-487470fb85b2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYXBzdWxlJTIwYm90dGxlfGVufDB8fHx8MTc2ODgzMDk4MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "capsule bottle"
+    },
+    {
+      "id": "ibuprofen",
+      "description": "Blister pack of ibuprofen tablets",
+      "imageUrl": "https://images.unsplash.com/photo-1631980839421-2146132cbc6e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxibGlzdGVyJTIwcGFja3xlbnwwfHx8fDE3Njg3ODc5Mjl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "blister pack"
+    },
+    {
+      "id": "cough-syrup",
+      "description": "Bottle of cough syrup",
+      "imageUrl": "https://images.unsplash.com/photo-1763659411370-9d6750a66333?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzeXJ1cCUyMGJvdHRsZXxlbnwwfHx8fDE3Njg3ODc5Mjl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "syrup bottle"
+    },
+    {
+      "id": "atorvastatin",
+      "description": "Atorvastatin cholesterol medication",
+      "imageUrl": "https://images.unsplash.com/photo-1711985220413-50865dc0bb4f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtZWRpY2luZSUyMGJveHxlbnwwfHx8fDE3Njg4MzA5ODB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "medicine box"
+    },
+    {
+      "id": "metformin",
+      "description": "Metformin for diabetes",
+      "imageUrl": "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwaWxsJTIwYm90dGxlfGVufDB8fHx8MTc2ODgzMDk4MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pill bottle"
+    },
+    {
+      "id": "salbutamol-inhaler",
+      "description": "Salbutamol inhaler for asthma",
+      "imageUrl": "https://images.unsplash.com/photo-1733336911172-0e644ca6b4a8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxhc3RobWElMjBpbmhhbGVyfGVufDB8fHx8MTc2ODgzMDk4MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "asthma inhaler"
+    },
+    {
+      "id": "omeprazole",
+      "description": "Omeprazole for acid reflux",
+      "imageUrl": "https://images.unsplash.com/photo-1704650312620-9c95a080af4d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtZWRpY2luZSUyMGNhcHN1bGVzfGVufDB8fHx8MTc2ODgzMDk4MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "medicine capsules"
+    }
+  ]
 }

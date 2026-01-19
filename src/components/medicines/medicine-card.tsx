@@ -1,0 +1,73 @@
+import Image from 'next/image';
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import type { MedicineListing } from '@/lib/definitions';
+import { Calendar, CheckCircle, Clock, XCircle } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import { formatDistanceToNow, parseISO } from 'date-fns';
+
+const statusInfo = {
+  verified: {
+    icon: CheckCircle,
+    label: 'Verified',
+    color: 'bg-green-500',
+    badgeVariant: 'default' as const,
+  },
+  pending: {
+    icon: Clock,
+    label: 'Pending',
+    color: 'bg-yellow-500',
+    badgeVariant: 'secondary' as const,
+  },
+  rejected: {
+    icon: XCircle,
+    label: 'Rejected',
+    color: 'bg-red-500',
+    badgeVariant: 'destructive' as const,
+  },
+};
+
+export function MedicineCard({ medicine }: { medicine: MedicineListing }) {
+  const { icon: Icon, label, badgeVariant } = statusInfo[medicine.verificationStatus];
+
+  const expiryDate = parseISO(medicine.expiryDate);
+  const isExpired = new Date() > expiryDate;
+  const expiresIn = formatDistanceToNow(expiryDate, { addSuffix: true });
+
+  return (
+    <Card className="flex flex-col">
+      <CardHeader className="p-0">
+        <div className="relative h-48 w-full">
+          <Image
+            src={medicine.imageUrl}
+            alt={`Image of ${medicine.name}`}
+            fill
+            className="object-cover rounded-t-lg"
+            data-ai-hint={medicine.imageHint}
+          />
+        </div>
+      </CardHeader>
+      <CardContent className="flex-grow p-4 space-y-3">
+        <CardTitle className="text-lg font-bold leading-tight">{medicine.name}</CardTitle>
+        <div className="flex items-center text-sm text-muted-foreground gap-2">
+            <Calendar className="h-4 w-4" />
+            <span className={cn(isExpired ? 'text-destructive' : '')}>
+                Expires {expiresIn}
+            </span>
+        </div>
+         <Badge variant={badgeVariant} className="flex items-center gap-1.5 w-fit">
+            <Icon className="h-3.5 w-3.5" />
+            <span>{label}</span>
+         </Badge>
+      </CardContent>
+      <CardFooter className="p-4 pt-0">
+        <Button 
+            className="w-full" 
+            disabled={medicine.verificationStatus !== 'verified' || isExpired}>
+            Request Medicine
+        </Button>
+      </CardFooter>
+    </Card>
+  );
+}
