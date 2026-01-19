@@ -19,6 +19,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent } from '../ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
+import { useMedicines } from '@/context/medicine-context';
 
 const formSchema = z.object({
   name: z.string().min(3, "Medicine name must be at least 3 characters long."),
@@ -32,6 +33,7 @@ const formSchema = z.object({
 export function NewMedicineForm() {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = React.useState(false);
+  const { addMedicine } = useMedicines();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -48,7 +50,8 @@ export function NewMedicineForm() {
     setIsSubmitting(true);
     // Simulate API call
     setTimeout(() => {
-        console.log(values);
+        const { medicinePhoto, ...medicineData } = values;
+        addMedicine(medicineData);
         toast({
             title: "Medicine Listed!",
             description: `${values.name} has been added to your inventory.`,
@@ -58,7 +61,7 @@ export function NewMedicineForm() {
         const fileInput = document.getElementById('medicinePhoto') as HTMLInputElement;
         if(fileInput) fileInput.value = '';
         setIsSubmitting(false);
-    }, 2000);
+    }, 1000);
   }
 
   return (

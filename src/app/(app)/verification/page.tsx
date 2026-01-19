@@ -1,13 +1,11 @@
-import { VerificationCard } from "@/components/medicines/verification-card";
-import { mockMedicineListings } from "@/lib/data";
-import type { Metadata } from 'next';
+'use client';
 
-export const metadata: Metadata = {
-    title: 'Pharmacist Verification | LifeCare Hub',
-};
+import { VerificationCard } from "@/components/medicines/verification-card";
+import { useMedicines } from "@/context/medicine-context";
 
 export default function VerificationPage() {
-    const pendingVerification = mockMedicineListings.filter(m => m.verificationStatus === 'pending');
+    const { medicines } = useMedicines();
+    const pendingVerification = medicines.filter(m => m.verificationStatus === 'pending');
 
     return (
         <div className="flex flex-col gap-8">

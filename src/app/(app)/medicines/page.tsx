@@ -3,14 +3,14 @@
 import * as React from 'react';
 import { Input } from '@/components/ui/input';
 import { MedicineCard } from '@/components/medicines/medicine-card';
-import { mockMedicineListings } from '@/lib/data';
-import type { MedicineListing } from '@/lib/definitions';
+import { useMedicines } from '@/context/medicine-context';
 import { Search } from 'lucide-react';
 
 export default function MedicinesPage() {
   const [searchQuery, setSearchQuery] = React.useState('');
+  const { medicines } = useMedicines();
   
-  const filteredMedicines = mockMedicineListings.filter(medicine =>
+  const filteredMedicines = medicines.filter(medicine =>
     medicine.name.toLowerCase().includes(searchQuery.toLowerCase()) && new Date(medicine.expiryDate) > new Date()
   );
 

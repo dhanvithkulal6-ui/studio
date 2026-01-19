@@ -1,17 +1,14 @@
+'use client';
+
 import { MedicineCard } from '@/components/medicines/medicine-card';
-import { mockMedicineListings } from '@/lib/data';
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { PlusCircle } from 'lucide-react';
-
-export const metadata: Metadata = {
-    title: 'My Inventory | LifeCare Hub',
-};
+import { useMedicines } from '@/context/medicine-context';
 
 export default function InventoryPage() {
-  // For now, we'll show all medicines as if they were listed by the current user.
-  const userListings = mockMedicineListings.filter(m => new Date(m.expiryDate) > new Date());
+  const { medicines } = useMedicines();
+  const userListings = medicines.filter(m => m.listedBy === 'User' && new Date(m.expiryDate) > new Date());
 
   return (
     <div className="flex flex-col gap-8">

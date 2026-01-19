@@ -1,3 +1,5 @@
+'use client';
+
 import Link from 'next/link';
 import {
   Card,
@@ -6,13 +8,8 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { CircleCheck, Clock, PackageOpen, Truck, Search, PlusCircle } from 'lucide-react';
-import type { Metadata } from 'next';
-import { mockMedicineListings } from '@/lib/data';
 import { MedicineCard } from '@/components/medicines/medicine-card';
-
-export const metadata: Metadata = {
-    title: 'Dashboard | LifeCare Hub',
-};
+import { useMedicines } from '@/context/medicine-context';
 
 const stats = [
     { title: 'Active Listings', value: '12', icon: PackageOpen },
@@ -22,7 +19,8 @@ const stats = [
 ];
 
 export default function DashboardPage() {
-  const availableMedicines = mockMedicineListings.filter(m => m.verificationStatus === 'verified' && new Date(m.expiryDate) > new Date()).slice(0, 4);
+  const { medicines } = useMedicines();
+  const availableMedicines = medicines.filter(m => m.verificationStatus === 'verified' && new Date(m.expiryDate) > new Date()).slice(0, 4);
 
   return (
     <div className="flex flex-col gap-8">
