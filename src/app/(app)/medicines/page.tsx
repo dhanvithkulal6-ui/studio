@@ -11,7 +11,7 @@ export default function MedicinesPage() {
   const [searchQuery, setSearchQuery] = React.useState('');
   
   const filteredMedicines = mockMedicineListings.filter(medicine =>
-    medicine.name.toLowerCase().includes(searchQuery.toLowerCase())
+    medicine.name.toLowerCase().includes(searchQuery.toLowerCase()) && new Date(medicine.expiryDate) > new Date()
   );
 
   return (

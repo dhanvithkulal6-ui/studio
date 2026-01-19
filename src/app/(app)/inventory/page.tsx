@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function InventoryPage() {
   // For now, we'll show all medicines as if they were listed by the current user.
-  const userListings = mockMedicineListings;
+  const userListings = mockMedicineListings.filter(m => new Date(m.expiryDate) > new Date());
 
   return (
     <div className="flex flex-col gap-8">

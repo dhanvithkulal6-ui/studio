@@ -21,7 +21,7 @@ const stats = [
 ];
 
 export default function DashboardPage() {
-  const availableMedicines = mockMedicineListings.filter(m => m.verificationStatus === 'verified').slice(0, 4);
+  const availableMedicines = mockMedicineListings.filter(m => m.verificationStatus === 'verified' && new Date(m.expiryDate) > new Date()).slice(0, 4);
 
   return (
     <div className="flex flex-col gap-8">

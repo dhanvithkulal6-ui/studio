@@ -124,12 +124,12 @@ export function NewMedicineForm() {
                     name="price"
                     render={({ field }) => (
                     <FormItem>
-                        <FormLabel>Price (Optional)</FormLabel>
+                        <FormLabel>Price in Rupees (Optional)</FormLabel>
                         <FormControl>
                         <Input type="number" placeholder="0.00" {...field} />
                         </FormControl>
                         <FormDescription>
-                            Enter a price to cover costs, or leave as 0 for a free donation.
+                            Enter a price in Rupees (₹) to cover costs, or leave as 0 for a free donation.
                         </FormDescription>
                         <FormMessage />
                     </FormItem>
