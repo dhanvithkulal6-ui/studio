@@ -1,3 +1,6 @@
+'use client';
+
+import * as React from 'react';
 import {
   Table,
   TableBody,
@@ -12,12 +15,17 @@ import { mockMedicineOrders } from "@/lib/data"
 import { cn } from "@/lib/utils";
 import { format, parseISO, addHours } from "date-fns";
 import type { MedicineOrder } from "@/lib/definitions";
-import type { Metadata } from 'next';
 import { Truck } from 'lucide-react';
-
-export const metadata: Metadata = {
-    title: 'My Orders | LifeCare Hub',
-};
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 
 function getStatusVariant(status: MedicineOrder['status']): "default" | "secondary" | "destructive" | "outline" {
     switch (status) {
@@ -36,6 +44,12 @@ function getStatusVariant(status: MedicineOrder['status']): "default" | "seconda
 }
 
 export default function OrdersPage() {
+  const [isMounted, setIsMounted] = React.useState(false);
+
+  React.useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
   return (
     <div className="flex flex-col gap-8">
       <div>
@@ -62,13 +76,35 @@ export default function OrdersPage() {
               const orderDate = parseISO(order.orderDate);
               const expectedDelivery = addHours(orderDate, 24);
 
+              let trackingMessage = '';
+              switch (order.status) {
+                  case 'Pending Approval':
+                      trackingMessage = 'Your order is currently pending approval by a pharmacist. You will be notified once it is approved.';
+                      break;
+                  case 'Approved':
+                      trackingMessage = `Your order for ${order.medicineName} has been approved. It is being prepared for dispatch and is expected to be delivered on ${isMounted ? format(expectedDelivery, 'MMMM d, yyyy') : '...'}.`;
+                      break;
+                  case 'Out for Delivery':
+                      trackingMessage = `Your medicine is out for delivery! It is expected to arrive today at your registered address. Our delivery partner will contact you shortly.`;
+                      break;
+                  case 'Delivered':
+                      const deliveryDate = addHours(orderDate, 18); // Simulate delivery time
+                      trackingMessage = `Your order was successfully delivered on ${isMounted ? format(deliveryDate, 'MMMM d, yyyy, h:mm a') : '...'}. We hope you are feeling better.`;
+                      break;
+                  case 'Rejected':
+                      trackingMessage = 'Unfortunately, your order was rejected. Please check your notifications for more details or contact support.';
+                      break;
+                  default:
+                      trackingMessage = 'No tracking information available at this moment.';
+              }
+
               return (
               <TableRow key={order.id}>
                 <TableCell className="font-medium">{order.medicineName}</TableCell>
                 <TableCell>{order.quantity}</TableCell>
-                <TableCell>{format(orderDate, 'MMMM d, yyyy')}</TableCell>
+                <TableCell>{isMounted ? format(orderDate, 'MMMM d, yyyy') : '...'}</TableCell>
                 <TableCell>
-                  {['Approved', 'Out for Delivery', 'Delivered'].includes(order.status)
+                  {isMounted && ['Approved', 'Out for Delivery', 'Delivered'].includes(order.status)
                     ? format(expectedDelivery, 'MMM d, h:mm a')
                     : 'N/A'
                   }
@@ -79,10 +115,25 @@ export default function OrdersPage() {
                     </Badge>
                 </TableCell>
                 <TableCell className="text-right">
-                    <Button variant="outline" size="sm" disabled={order.status !== 'Out for Delivery'}>
-                        <Truck className="mr-2 h-4 w-4" />
-                        Track Delivery
-                    </Button>
+                    <AlertDialog>
+                      <AlertDialogTrigger asChild>
+                        <Button variant="outline" size="sm">
+                            <Truck className="mr-2 h-4 w-4" />
+                            Track Delivery
+                        </Button>
+                      </AlertDialogTrigger>
+                      <AlertDialogContent>
+                        <AlertDialogHeader>
+                          <AlertDialogTitle>Delivery Status: {order.status}</AlertDialogTitle>
+                          <AlertDialogDescription>
+                            {trackingMessage}
+                          </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                          <AlertDialogAction>Close</AlertDialogAction>
+                        </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
                 </TableCell>
               </TableRow>
             )})}
