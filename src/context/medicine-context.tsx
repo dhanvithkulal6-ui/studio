@@ -33,6 +33,7 @@ type MedicineContextType = {
   addMedicine: (medicine: NewMedicineInput) => void;
   updateMedicine: (medicine: UpdateMedicineInput) => void;
   deleteMedicine: (medicineId: string) => void;
+  updateMedicineStatus: (medicineId: string, status: 'verified' | 'rejected') => void;
   orders: MedicineOrder[];
   addOrder: (order: NewOrderInput) => void;
 };
@@ -101,7 +102,7 @@ export function MedicineProvider({ children }: { children: React.ReactNode }) {
             price: newMedicineData.price || 0,
             imageUrl: randomImage.imageUrl,
             imageHint: randomImage.imageHint,
-            verificationStatus: 'verified',
+            verificationStatus: 'pending',
             listedBy: 'User',
             expiryDate: new Date(newMedicineData.expiryDate.split('/').reverse().join('-')).toISOString(),
         };
@@ -123,6 +124,14 @@ export function MedicineProvider({ children }: { children: React.ReactNode }) {
       })
     );
   };
+  
+  const updateMedicineStatus = (medicineId: string, status: 'verified' | 'rejected') => {
+    setMedicines(prevMedicines =>
+      prevMedicines.map(m =>
+        m.id === medicineId ? { ...m, verificationStatus: status } : m
+      )
+    );
+  };
 
   const deleteMedicine = (medicineId: string) => {
     setMedicines(prevMedicines => prevMedicines.filter(m => m.id !== medicineId));
@@ -141,7 +150,7 @@ export function MedicineProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <MedicineContext.Provider value={{ medicines, addMedicine, updateMedicine, deleteMedicine, orders, addOrder }}>
+    <MedicineContext.Provider value={{ medicines, addMedicine, updateMedicine, deleteMedicine, updateMedicineStatus, orders, addOrder }}>
       {children}
     </MedicineContext.Provider>
   );

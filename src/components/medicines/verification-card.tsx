@@ -12,6 +12,7 @@ import type { PharmacistAidedVerificationOutput } from '@/ai/flows/pharmacist-ai
 import { useToast } from '@/hooks/use-toast';
 import { Badge } from '../ui/badge';
 import { format, parseISO } from 'date-fns';
+import { useMedicines } from '@/context/medicine-context';
 
 const fileToDataUri = (file: File) => new Promise<string>((resolve, reject) => {
     const reader = new FileReader();
@@ -28,6 +29,7 @@ export function VerificationCard({ medicine }: { medicine: MedicineListing }) {
     const [status, setStatus] = React.useState<'pending' | 'approved' | 'rejected'>('pending');
 
     const { toast } = useToast();
+    const { updateMedicineStatus } = useMedicines();
 
     const handleVerify = async () => {
         setIsVerifying(true);
@@ -66,6 +68,7 @@ export function VerificationCard({ medicine }: { medicine: MedicineListing }) {
     const handleDecision = (decision: 'approved' | 'rejected') => {
         setIsSubmitting(true);
         setTimeout(() => {
+            updateMedicineStatus(medicine.id, decision === 'approved' ? 'verified' : 'rejected');
             setStatus(decision);
             toast({
                 title: `Listing ${decision}`,
