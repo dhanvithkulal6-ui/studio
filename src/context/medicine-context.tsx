@@ -3,7 +3,9 @@
 import * as React from 'react';
 import type { MedicineListing, MedicineOrder } from '@/lib/definitions';
 import { mockMedicineListings, mockMedicineOrders } from '@/lib/data';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import placeholderData from '@/lib/placeholder-images.json';
+
+const PlaceHolderImages = placeholderData.placeholderImages;
 
 type NewMedicineInput = {
     name: string;

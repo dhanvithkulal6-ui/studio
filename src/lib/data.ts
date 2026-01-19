@@ -1,6 +1,8 @@
 import type { MedicineListing, MedicineOrder, Pharmacy } from './definitions';
-import { PlaceHolderImages } from './placeholder-images';
+import placeholderData from './placeholder-images.json';
 import { subDays, subHours } from 'date-fns';
+
+const PlaceHolderImages = placeholderData.placeholderImages;
 
 const getImage = (id: string) => PlaceHolderImages.find(img => img.id === id)?.imageUrl || 'https://images.unsplash.com/photo-1628771065518-1d82f326d4d7?q=80&w=1080';
 
@@ -77,6 +79,30 @@ export const mockMedicineListings: MedicineListing[] = [
     listedBy: 'David Brown',
     price: 0,
   },
+  {
+    id: '7',
+    name: 'Salbutamol Inhaler',
+    batchNumber: 'SAL1122',
+    expiryDate: '2025-11-20T12:00:00.000Z',
+    packagingStatus: 'Sealed',
+    imageUrl: getImage('salbutamol-inhaler'),
+    imageHint: 'asthma inhaler',
+    verificationStatus: 'verified',
+    listedBy: 'Chris Lee',
+    price: 15.00,
+  },
+  {
+    id: '8',
+    name: 'Omeprazole 20mg',
+    batchNumber: 'OMP3344',
+    expiryDate: '2026-04-20T12:00:00.000Z',
+    packagingStatus: 'Sealed',
+    imageUrl: getImage('omeprazole'),
+    imageHint: 'medicine capsules',
+    verificationStatus: 'pending',
+    listedBy: 'Patricia Williams',
+    price: 8.00,
+  }
 ];
 
 export const mockMedicineOrders: MedicineOrder[] = [
