@@ -1,17 +1,13 @@
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
 import { CircleCheck, Clock, PackageOpen, Truck } from 'lucide-react';
 import type { Metadata } from 'next';
-import { mockMedicineListings, mockMedicineOrders } from '@/lib/data';
+import { mockMedicineListings } from '@/lib/data';
 import { MedicineCard } from '@/components/medicines/medicine-card';
-import { Button } from '@/components/ui/button';
-import { format, parseISO } from 'date-fns';
-import Link from 'next/link';
 
 export const metadata: Metadata = {
     title: 'Dashboard | LifeCare Hub',
@@ -25,7 +21,6 @@ const stats = [
 ];
 
 export default function DashboardPage() {
-  const ordersOnTheWay = mockMedicineOrders.filter(order => order.status === 'Out for Delivery');
   const availableMedicines = mockMedicineListings.filter(m => m.verificationStatus === 'verified').slice(0, 4);
 
   return (
@@ -72,33 +67,6 @@ export default function DashboardPage() {
           </Card>
         ))}
       </div>
-
-      <Card>
-          <CardHeader>
-              <CardTitle>Track Your Delivery</CardTitle>
-              <CardDescription>Medicines that are on their way to you.</CardDescription>
-          </CardHeader>
-          <CardContent>
-              {ordersOnTheWay.length > 0 ? (
-                  <div className="space-y-4">
-                      {ordersOnTheWay.map(order => (
-                          <div key={order.id} className="flex items-center justify-between p-4 rounded-lg border">
-                              <div>
-                                  <p className="font-medium">{order.medicineName}</p>
-                                  <p className="text-sm text-muted-foreground">Ordered on {format(parseISO(order.orderDate), 'MMMM d, yyyy')}</p>
-                              </div>
-                              <Button variant="outline" size="sm">
-                                  <Truck className="mr-2 h-4 w-4" />
-                                  Track Delivery
-                              </Button>
-                          </div>
-                      ))}
-                  </div>
-              ) : (
-                <p className="text-muted-foreground">You have no medicines on the way.</p>
-              )}
-          </CardContent>
-      </Card>
     </div>
   );
 }
