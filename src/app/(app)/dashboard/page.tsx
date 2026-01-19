@@ -36,6 +36,25 @@ export default function DashboardPage() {
         </p>
       </div>
 
+      <div>
+        <h2 className="text-2xl font-bold tracking-tight">Available Medicines</h2>
+        <p className="text-muted-foreground">
+          Recently listed medicines you can request.
+        </p>
+      </div>
+      
+      {availableMedicines.length > 0 ? (
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {availableMedicines.map((medicine) => (
+            <MedicineCard key={medicine.id} medicine={medicine} />
+          ))}
+        </div>
+      ) : (
+        <div className="text-center py-16">
+            <p className="text-muted-foreground">No medicines available for request right now.</p>
+        </div>
+      )}
+
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {stats.map((stat) => (
           <Card key={stat.title}>
@@ -79,25 +98,6 @@ export default function DashboardPage() {
               )}
           </CardContent>
       </Card>
-      
-      <div>
-        <h2 className="text-2xl font-bold tracking-tight">Available Medicines</h2>
-        <p className="text-muted-foreground">
-          Recently listed medicines you can request.
-        </p>
-      </div>
-      
-      {availableMedicines.length > 0 ? (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {availableMedicines.map((medicine) => (
-            <MedicineCard key={medicine.id} medicine={medicine} />
-          ))}
-        </div>
-      ) : (
-        <div className="text-center py-16">
-            <p className="text-muted-foreground">No medicines available for request right now.</p>
-        </div>
-      )}
     </div>
   );
 }
