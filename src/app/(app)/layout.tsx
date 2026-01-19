@@ -29,6 +29,7 @@ import {
   LifeBuoy,
   LogOut,
   Settings,
+  Package,
 } from 'lucide-react';
 import { Logo } from '@/components/icons';
 import { Button } from '@/components/ui/button';
@@ -45,6 +46,7 @@ const navItems = [
   { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
   { href: '/medicines', icon: Search, label: 'Find Medicine' },
   { href: '/medicines/list-new', icon: PlusCircle, label: 'List a Medicine' },
+  { href: '/inventory', icon: Package, label: 'My Inventory' },
   { href: '/orders', icon: ListOrdered, label: 'My Orders' },
   { href: '/verification', icon: Stethoscope, label: 'Pharmacist Verification' },
   { href: '/support', icon: LifeBuoy, label: 'Support' },

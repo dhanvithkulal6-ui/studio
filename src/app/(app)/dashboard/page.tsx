@@ -11,6 +11,7 @@ import { mockMedicineListings, mockMedicineOrders } from '@/lib/data';
 import { MedicineCard } from '@/components/medicines/medicine-card';
 import { Button } from '@/components/ui/button';
 import { format, parseISO } from 'date-fns';
+import Link from 'next/link';
 
 export const metadata: Metadata = {
     title: 'Dashboard | LifeCare Hub',
@@ -26,6 +27,7 @@ const stats = [
 export default function DashboardPage() {
   const ordersOnTheWay = mockMedicineOrders.filter(order => order.status === 'Out for Delivery');
   const availableMedicines = mockMedicineListings.filter(m => m.verificationStatus === 'verified').slice(0, 4);
+  const myListings = mockMedicineListings.slice(0, 4);
 
   return (
     <div className="flex flex-col gap-8">
@@ -71,6 +73,31 @@ export default function DashboardPage() {
           </Card>
         ))}
       </div>
+
+      <Card>
+        <CardHeader className="flex flex-row items-center justify-between">
+          <div>
+            <CardTitle>My Listings</CardTitle>
+            <CardDescription>A summary of medicines you've listed.</CardDescription>
+          </div>
+          <Button asChild variant="outline">
+            <Link href="/inventory">View All</Link>
+          </Button>
+        </CardHeader>
+        <CardContent>
+          {myListings.length > 0 ? (
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {myListings.map((medicine) => (
+                <MedicineCard key={medicine.id} medicine={medicine} />
+              ))}
+            </div>
+          ) : (
+             <div className="text-center py-10">
+                <p className="text-muted-foreground">You have not listed any medicines yet.</p>
+             </div>
+          )}
+        </CardContent>
+      </Card>
 
       <Card>
           <CardHeader>
