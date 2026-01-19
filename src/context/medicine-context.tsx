@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import type { MedicineListing, MedicineOrder } from '@/lib/definitions';
-import { mockMedicineListings, mockMedicineOrders } from '@/lib/data';
+import { mockMedicineListings, getMockMedicineOrders } from '@/lib/data';
 import placeholderData from '@/lib/placeholder-images.json';
 
 const PlaceHolderImages = placeholderData.placeholderImages;
@@ -44,7 +44,7 @@ const MedicineContext = React.createContext<MedicineContextType | undefined>(und
 
 export function MedicineProvider({ children }: { children: React.ReactNode }) {
   const [medicines, setMedicines] = React.useState<MedicineListing[]>(mockMedicineListings);
-  const [orders, setOrders] = React.useState<MedicineOrder[]>(mockMedicineOrders);
+  const [orders, setOrders] = React.useState<MedicineOrder[]>([]);
   const [isLoaded, setIsLoaded] = React.useState(false);
 
   // On mount (client-side only), load data from localStorage
@@ -59,6 +59,8 @@ export function MedicineProvider({ children }: { children: React.ReactNode }) {
       const storedOrders = localStorage.getItem('orders');
       if (storedOrders) {
         setOrders(JSON.parse(storedOrders));
+      } else {
+        setOrders(getMockMedicineOrders());
       }
     } catch (error) {
       console.error("Failed to load data from localStorage", error);

@@ -105,43 +105,46 @@ export const mockMedicineListings: MedicineListing[] = [
   }
 ];
 
-export const mockMedicineOrders: MedicineOrder[] = [
-    {
-        id: 'req1',
-        medicineName: 'Paracetamol 500mg',
-        orderDate: subDays(new Date(), 2).toISOString(),
-        status: 'Delivered',
-        quantity: 1,
-    },
-    {
-        id: 'req2',
-        medicineName: 'Salbutamol Inhaler',
-        orderDate: subHours(new Date(), 12).toISOString(),
-        status: 'Out for Delivery',
-        quantity: 2,
-    },
-    {
-        id: 'req5',
-        medicineName: 'Ibuprofen 200mg',
-        orderDate: subHours(new Date(), 18).toISOString(),
-        status: 'Out for Delivery',
-        quantity: 1,
-    },
-    {
-        id: 'req3',
-        medicineName: 'Metformin 500mg',
-        orderDate: subHours(new Date(), 4).toISOString(),
-        status: 'Approved',
-        quantity: 1,
-    },
-    {
-        id: 'req4',
-        medicineName: 'Omeprazole 20mg',
-        orderDate: subHours(new Date(), 1).toISOString(),
-        status: 'Pending Approval',
-        quantity: 1,
-    },
-];
+export function getMockMedicineOrders(): MedicineOrder[] {
+  const now = new Date();
+  return [
+      {
+          id: 'req1',
+          medicineName: 'Paracetamol 500mg',
+          orderDate: subDays(now, 2).toISOString(),
+          status: 'Delivered',
+          quantity: 1,
+      },
+      {
+          id: 'req2',
+          medicineName: 'Salbutamol Inhaler',
+          orderDate: subHours(now, 12).toISOString(),
+          status: 'Out for Delivery',
+          quantity: 2,
+      },
+      {
+          id: 'req5',
+          medicineName: 'Ibuprofen 200mg',
+          orderDate: subHours(now, 18).toISOString(),
+          status: 'Out for Delivery',
+          quantity: 1,
+      },
+      {
+          id: 'req3',
+          medicineName: 'Metformin 500mg',
+          orderDate: subHours(now, 4).toISOString(),
+          status: 'Approved',
+          quantity: 1,
+      },
+      {
+          id: 'req4',
+          medicineName: 'Omeprazole 20mg',
+          orderDate: subHours(now, 1).toISOString(),
+          status: 'Pending Approval',
+          quantity: 1,
+      },
+  ];
+};
 
 export const mockPharmacies: Pharmacy[] = [
   {

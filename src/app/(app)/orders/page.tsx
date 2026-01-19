@@ -13,7 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useMedicines } from "@/context/medicine-context";
 import { cn } from "@/lib/utils";
-import { format, parseISO, addHours } from "date-fns";
+import { format, parseISO, addHours, isFuture } from "date-fns";
 import type { MedicineOrder } from "@/lib/definitions";
 import { Truck, Clock, CheckCircle, PackageCheck, XCircle } from 'lucide-react';
 import {
@@ -93,13 +93,18 @@ export default function OrdersPage() {
             {orders.map((order) => {
               const orderDate = parseISO(order.orderDate);
               const approvalDate = addHours(orderDate, 2); // Mock approval time is 2 hours after order
-              const expectedDelivery = addHours(approvalDate, 24);
+              let expectedDelivery = addHours(approvalDate, 24);
+
+              // This logic now runs on the client after mount, so `new Date()` is safe.
+              if (isMounted && order.status === 'Out for Delivery' && !isFuture(expectedDelivery)) {
+                  expectedDelivery = addHours(new Date(), 8); // Set to 8 hours from now
+              }
               
               const allSteps = [
                   { name: 'Pending Approval', date: order.orderDate, icon: Clock, status: 'Pending Approval' },
                   { name: 'Approved', date: approvalDate.toISOString(), icon: CheckCircle, status: 'Approved' },
                   { name: 'Out for Delivery', date: addHours(approvalDate, 6).toISOString(), icon: Truck, status: 'Out for Delivery' },
-                  { name: 'Delivered', date: addHours(approvalDate, 20).toISOString(), icon: PackageCheck, status: 'Delivered' },
+                  { name: 'Delivered', date: expectedDelivery.toISOString(), icon: PackageCheck, status: 'Delivered' },
               ];
 
               const currentStatusIndex = allSteps.findIndex(step => step.status === order.status);
