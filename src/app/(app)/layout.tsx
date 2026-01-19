@@ -22,8 +22,6 @@ import {
 } from '@/components/ui/sidebar';
 import {
   LayoutDashboard,
-  Search,
-  PlusCircle,
   ListOrdered,
   Stethoscope,
   LifeBuoy,
@@ -45,8 +43,6 @@ import { Skeleton } from '@/components/ui/skeleton';
 
 const navItems = [
   { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-  { href: '/medicines', icon: Search, label: 'Find Medicine' },
-  { href: '/medicines/list-new', icon: PlusCircle, label: 'List a Medicine' },
   { href: '/inventory', icon: Package, label: 'My Inventory' },
   { href: '/orders', icon: ListOrdered, label: 'My Orders' },
   { href: '/verification', icon: Stethoscope, label: 'Pharmacist Verification' },
