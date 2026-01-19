@@ -92,13 +92,14 @@ export default function OrdersPage() {
           <TableBody>
             {orders.map((order) => {
               const orderDate = parseISO(order.orderDate);
-              const expectedDelivery = addHours(orderDate, 24);
+              const approvalDate = addHours(orderDate, 2); // Mock approval time is 2 hours after order
+              const expectedDelivery = addHours(approvalDate, 24);
               
               const allSteps = [
                   { name: 'Pending Approval', date: order.orderDate, icon: Clock, status: 'Pending Approval' },
-                  { name: 'Approved', date: addHours(orderDate, 2).toISOString(), icon: CheckCircle, status: 'Approved' },
-                  { name: 'Out for Delivery', date: addHours(orderDate, 8).toISOString(), icon: Truck, status: 'Out for Delivery' },
-                  { name: 'Delivered', date: addHours(orderDate, 18).toISOString(), icon: PackageCheck, status: 'Delivered' },
+                  { name: 'Approved', date: approvalDate.toISOString(), icon: CheckCircle, status: 'Approved' },
+                  { name: 'Out for Delivery', date: addHours(approvalDate, 6).toISOString(), icon: Truck, status: 'Out for Delivery' },
+                  { name: 'Delivered', date: addHours(approvalDate, 20).toISOString(), icon: PackageCheck, status: 'Delivered' },
               ];
 
               const currentStatusIndex = allSteps.findIndex(step => step.status === order.status);
