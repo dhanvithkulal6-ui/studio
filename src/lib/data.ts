@@ -1,5 +1,6 @@
 import type { MedicineListing, MedicineOrder } from './definitions';
 import { PlaceHolderImages } from './placeholder-images';
+import { subDays, subHours } from 'date-fns';
 
 const getImage = (id: string) => PlaceHolderImages.find(img => img.id === id)?.imageUrl || 'https://images.unsplash.com/photo-1628771065518-1d82f326d4d7?q=80&w=1080';
 
@@ -82,35 +83,35 @@ export const mockMedicineOrders: MedicineOrder[] = [
     {
         id: 'req1',
         medicineName: 'Paracetamol 500mg',
-        orderDate: '2024-07-15T10:00:00.000Z',
+        orderDate: subDays(new Date(), 5).toISOString(),
         status: 'Delivered',
         quantity: 1,
     },
     {
         id: 'req2',
         medicineName: 'Salbutamol Inhaler',
-        orderDate: '2024-07-19T11:00:00.000Z',
+        orderDate: subDays(new Date(), 2).toISOString(),
         status: 'Out for Delivery',
         quantity: 2,
     },
     {
         id: 'req5',
         medicineName: 'Ibuprofen 200mg',
-        orderDate: '2024-07-19T14:00:00.000Z',
+        orderDate: subDays(new Date(), 1).toISOString(),
         status: 'Out for Delivery',
         quantity: 1,
     },
     {
         id: 'req3',
         medicineName: 'Metformin 500mg',
-        orderDate: '2024-07-18T09:00:00.000Z',
+        orderDate: subHours(new Date(), 12).toISOString(),
         status: 'Approved',
         quantity: 1,
     },
     {
         id: 'req4',
         medicineName: 'Omeprazole 20mg',
-        orderDate: '2024-07-20T12:30:00.000Z',
+        orderDate: subHours(new Date(), 2).toISOString(),
         status: 'Pending Approval',
         quantity: 1,
     },

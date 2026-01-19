@@ -107,10 +107,10 @@ export default function OrdersPage() {
               <TableRow key={order.id}>
                 <TableCell className="font-medium">{order.medicineName}</TableCell>
                 <TableCell>{order.quantity}</TableCell>
-                <TableCell>{isMounted ? format(orderDate, 'MMMM d, yyyy') : '...'}</TableCell>
+                <TableCell>{isMounted ? format(orderDate, 'dd/MM/yyyy') : '...'}</TableCell>
                 <TableCell>
                   {isMounted && ['Approved', 'Out for Delivery', 'Delivered'].includes(order.status)
-                    ? format(expectedDelivery, 'MMM d, h:mm a')
+                    ? format(expectedDelivery, 'dd/MM/yyyy, h:mm a')
                     : 'N/A'
                   }
                 </TableCell>
@@ -149,7 +149,7 @@ export default function OrdersPage() {
                                             key={step.name}
                                             icon={step.icon}
                                             title={step.name}
-                                            date={index <= currentStatusIndex && isMounted ? format(parseISO(step.date), 'MMM d, h:mm a') : null}
+                                            date={index <= currentStatusIndex && isMounted ? format(parseISO(step.date), 'dd/MM/yyyy, h:mm a') : null}
                                             isCompleted={index < currentStatusIndex}
                                             isCurrent={index === currentStatusIndex}
                                             isLast={index === allSteps.length - 1}
