@@ -5,10 +5,11 @@ import { Input } from '@/components/ui/input';
 import { MedicineCard } from '@/components/medicines/medicine-card';
 import { useMedicines } from '@/context/medicine-context';
 import { Search } from 'lucide-react';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function MedicinesPage() {
   const [searchQuery, setSearchQuery] = React.useState('');
-  const { medicines } = useMedicines();
+  const { medicines, isLoaded } = useMedicines();
   
   const filteredMedicines = medicines.filter(medicine =>
     medicine.name.toLowerCase().includes(searchQuery.toLowerCase()) && new Date(medicine.expiryDate) > new Date()
@@ -34,7 +35,11 @@ export default function MedicinesPage() {
         />
       </div>
 
-      {filteredMedicines.length > 0 ? (
+      {!isLoaded ? (
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {[...Array(8)].map((_, i) => <Skeleton key={i} className="h-[400px] w-full" />)}
+        </div>
+      ) : filteredMedicines.length > 0 ? (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filteredMedicines.map((medicine) => (
             <MedicineCard key={medicine.id} medicine={medicine} />

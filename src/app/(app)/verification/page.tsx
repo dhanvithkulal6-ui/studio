@@ -4,9 +4,10 @@ import { VerificationCard } from "@/components/medicines/verification-card";
 import { PharmacyCard } from "@/components/pharmacies/pharmacy-card";
 import { useMedicines } from "@/context/medicine-context";
 import { mockPharmacies } from "@/lib/data";
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function VerificationPage() {
-    const { medicines } = useMedicines();
+    const { medicines, isLoaded } = useMedicines();
     const pendingVerification = medicines.filter(m => m.verificationStatus === 'pending');
     const pharmacies = mockPharmacies;
 
@@ -18,7 +19,11 @@ export default function VerificationPage() {
                     Review and verify the following medicine listings.
                 </p>
             </div>
-            {pendingVerification.length > 0 ? (
+            {!isLoaded ? (
+                <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+                    {[...Array(3)].map((_, i) => <Skeleton key={i} className="h-[450px] w-full" />)}
+                </div>
+            ) : pendingVerification.length > 0 ? (
                 <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
                     {pendingVerification.map(medicine => (
                         <VerificationCard key={medicine.id} medicine={medicine} />

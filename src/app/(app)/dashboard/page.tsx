@@ -10,6 +10,7 @@ import {
 import { CircleCheck, Clock, PackageOpen, Truck, Search, PlusCircle } from 'lucide-react';
 import { MedicineCard } from '@/components/medicines/medicine-card';
 import { useMedicines } from '@/context/medicine-context';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const stats = [
     { title: 'Active Listings', value: '12', icon: PackageOpen },
@@ -19,7 +20,7 @@ const stats = [
 ];
 
 export default function DashboardPage() {
-  const { medicines } = useMedicines();
+  const { medicines, isLoaded } = useMedicines();
   const availableMedicines = medicines.filter(m => m.verificationStatus === 'verified' && new Date(m.expiryDate) > new Date()).slice(0, 4);
 
   return (
@@ -67,7 +68,11 @@ export default function DashboardPage() {
         </p>
       </div>
       
-      {availableMedicines.length > 0 ? (
+      {!isLoaded ? (
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {[...Array(4)].map((_, i) => <Skeleton key={i} className="h-[400px] w-full" />)}
+        </div>
+      ) : availableMedicines.length > 0 ? (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {availableMedicines.map((medicine) => (
             <MedicineCard key={medicine.id} medicine={medicine} />

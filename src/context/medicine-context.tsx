@@ -38,6 +38,7 @@ type MedicineContextType = {
   updateMedicineStatus: (medicineId: string, status: 'verified' | 'rejected') => void;
   orders: MedicineOrder[];
   addOrder: (order: NewOrderInput) => void;
+  isLoaded: boolean;
 };
 
 const MedicineContext = React.createContext<MedicineContextType | undefined>(undefined);
@@ -154,7 +155,7 @@ export function MedicineProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <MedicineContext.Provider value={{ medicines, addMedicine, updateMedicine, deleteMedicine, updateMedicineStatus, orders, addOrder }}>
+    <MedicineContext.Provider value={{ medicines, addMedicine, updateMedicine, deleteMedicine, updateMedicineStatus, orders, addOrder, isLoaded }}>
       {children}
     </MedicineContext.Provider>
   );

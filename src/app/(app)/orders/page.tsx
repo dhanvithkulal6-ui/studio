@@ -26,6 +26,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { Skeleton } from '@/components/ui/skeleton';
 
 function getStatusVariant(status: MedicineOrder['status']): "default" | "secondary" | "destructive" | "outline" {
     switch (status) {
@@ -61,12 +62,7 @@ const TrackingStep = ({ icon: Icon, title, date, isCompleted, isCurrent, isLast 
 }
 
 export default function OrdersPage() {
-  const { orders } = useMedicines();
-  const [isMounted, setIsMounted] = React.useState(false);
-
-  React.useEffect(() => {
-    setIsMounted(true);
-  }, []);
+  const { orders, isLoaded } = useMedicines();
 
   return (
     <div className="flex flex-col gap-8">
@@ -90,89 +86,101 @@ export default function OrdersPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {orders.map((order) => {
-              const orderDate = parseISO(order.orderDate);
-              const approvalDate = addHours(orderDate, 2); // Mock approval time is 2 hours after order
-              let expectedDelivery = addHours(approvalDate, 24);
+            {!isLoaded ? (
+              [...Array(5)].map((_, i) => (
+                <TableRow key={i}>
+                  <TableCell><Skeleton className="h-4 w-[150px]" /></TableCell>
+                  <TableCell><Skeleton className="h-4 w-[50px]" /></TableCell>
+                  <TableCell><Skeleton className="h-4 w-[100px]" /></TableCell>
+                  <TableCell><Skeleton className="h-4 w-[150px]" /></TableCell>
+                  <TableCell><Skeleton className="h-4 w-[100px]" /></TableCell>
+                  <TableCell className="text-right"><Skeleton className="h-8 w-[120px]" /></TableCell>
+                </TableRow>
+              ))
+            ) : (
+              orders.map((order) => {
+                const orderDate = parseISO(order.orderDate);
+                const approvalDate = addHours(orderDate, 2); // Mock approval time is 2 hours after order
+                let expectedDelivery = addHours(approvalDate, 24);
 
-              // This logic now runs on the client after mount, so `new Date()` is safe.
-              if (isMounted && order.status === 'Out for Delivery' && !isFuture(expectedDelivery)) {
-                  expectedDelivery = addHours(new Date(), 8); // Set to 8 hours from now
-              }
-              
-              const allSteps = [
-                  { name: 'Pending Approval', date: order.orderDate, icon: Clock, status: 'Pending Approval' },
-                  { name: 'Approved', date: approvalDate.toISOString(), icon: CheckCircle, status: 'Approved' },
-                  { name: 'Out for Delivery', date: addHours(approvalDate, 6).toISOString(), icon: Truck, status: 'Out for Delivery' },
-                  { name: 'Delivered', date: expectedDelivery.toISOString(), icon: PackageCheck, status: 'Delivered' },
-              ];
+                if (order.status === 'Out for Delivery' && !isFuture(expectedDelivery)) {
+                    expectedDelivery = addHours(new Date(), 8); // Set to 8 hours from now
+                }
+                
+                const allSteps = [
+                    { name: 'Pending Approval', date: order.orderDate, icon: Clock, status: 'Pending Approval' },
+                    { name: 'Approved', date: approvalDate.toISOString(), icon: CheckCircle, status: 'Approved' },
+                    { name: 'Out for Delivery', date: addHours(approvalDate, 6).toISOString(), icon: Truck, status: 'Out for Delivery' },
+                    { name: 'Delivered', date: expectedDelivery.toISOString(), icon: PackageCheck, status: 'Delivered' },
+                ];
 
-              const currentStatusIndex = allSteps.findIndex(step => step.status === order.status);
+                const currentStatusIndex = allSteps.findIndex(step => step.status === order.status);
 
-              return (
-              <TableRow key={order.id}>
-                <TableCell className="font-medium">{order.medicineName}</TableCell>
-                <TableCell>{order.quantity}</TableCell>
-                <TableCell>{isMounted ? format(orderDate, 'dd/MM/yyyy') : '...'}</TableCell>
-                <TableCell>
-                  {isMounted && ['Approved', 'Out for Delivery', 'Delivered'].includes(order.status)
-                    ? format(expectedDelivery, 'dd/MM/yyyy, h:mm a')
-                    : 'N/A'
-                  }
-                </TableCell>
-                <TableCell>
-                    <Badge variant={getStatusVariant(order.status)} className="capitalize">
-                        {order.status.toLowerCase()}
-                    </Badge>
-                </TableCell>
-                <TableCell className="text-right">
-                    <AlertDialog>
-                      <AlertDialogTrigger asChild>
-                        <Button variant="outline" size="sm">
-                            <Truck className="mr-2 h-4 w-4" />
-                            Track Delivery
-                        </Button>
-                      </AlertDialogTrigger>
-                      <AlertDialogContent>
-                        <AlertDialogHeader>
-                          <AlertDialogTitle>Track Order: #{order.id.slice(-6)}</AlertDialogTitle>
-                          <AlertDialogDescription>
-                            {order.quantity} x {order.medicineName}
-                          </AlertDialogDescription>
-                        </AlertDialogHeader>
+                return (
+                <TableRow key={order.id}>
+                  <TableCell className="font-medium">{order.medicineName}</TableCell>
+                  <TableCell>{order.quantity}</TableCell>
+                  <TableCell>{format(orderDate, 'dd/MM/yyyy')}</TableCell>
+                  <TableCell>
+                    {['Approved', 'Out for Delivery', 'Delivered'].includes(order.status)
+                      ? format(expectedDelivery, 'dd/MM/yyyy, h:mm a')
+                      : 'N/A'
+                    }
+                  </TableCell>
+                  <TableCell>
+                      <Badge variant={getStatusVariant(order.status)} className="capitalize">
+                          {order.status.toLowerCase()}
+                      </Badge>
+                  </TableCell>
+                  <TableCell className="text-right">
+                      <AlertDialog>
+                        <AlertDialogTrigger asChild>
+                          <Button variant="outline" size="sm">
+                              <Truck className="mr-2 h-4 w-4" />
+                              Track Delivery
+                          </Button>
+                        </AlertDialogTrigger>
+                        <AlertDialogContent>
+                          <AlertDialogHeader>
+                            <AlertDialogTitle>Track Order: #{order.id.slice(-6)}</AlertDialogTitle>
+                            <AlertDialogDescription>
+                              {order.quantity} x {order.medicineName}
+                            </AlertDialogDescription>
+                          </AlertDialogHeader>
 
-                        <div className="py-4">
-                            {order.status === 'Rejected' ? (
-                                <div className="flex flex-col items-center gap-4 text-center">
-                                    <XCircle className="h-16 w-16 text-destructive" />
-                                    <p className="font-semibold text-lg">Order Rejected</p>
-                                    <p className="text-muted-foreground text-sm">Unfortunately, your order could not be fulfilled at this time. Please contact support for more information.</p>
-                                </div>
-                            ) : (
-                                <div className="flex flex-col">
-                                    {allSteps.map((step, index) => (
-                                        <TrackingStep
-                                            key={step.name}
-                                            icon={step.icon}
-                                            title={step.name}
-                                            date={index <= currentStatusIndex && isMounted ? format(parseISO(step.date), 'dd/MM/yyyy, h:mm a') : null}
-                                            isCompleted={index < currentStatusIndex}
-                                            isCurrent={index === currentStatusIndex}
-                                            isLast={index === allSteps.length - 1}
-                                        />
-                                    ))}
-                                </div>
-                            )}
-                        </div>
+                          <div className="py-4">
+                              {order.status === 'Rejected' ? (
+                                  <div className="flex flex-col items-center gap-4 text-center">
+                                      <XCircle className="h-16 w-16 text-destructive" />
+                                      <p className="font-semibold text-lg">Order Rejected</p>
+                                      <p className="text-muted-foreground text-sm">Unfortunately, your order could not be fulfilled at this time. Please contact support for more information.</p>
+                                  </div>
+                              ) : (
+                                  <div className="flex flex-col">
+                                      {allSteps.map((step, index) => (
+                                          <TrackingStep
+                                              key={step.name}
+                                              icon={step.icon}
+                                              title={step.name}
+                                              date={index <= currentStatusIndex ? format(parseISO(step.date), 'dd/MM/yyyy, h:mm a') : null}
+                                              isCompleted={index < currentStatusIndex}
+                                              isCurrent={index === currentStatusIndex}
+                                              isLast={index === allSteps.length - 1}
+                                          />
+                                      ))}
+                                  </div>
+                              )}
+                          </div>
 
-                        <AlertDialogFooter>
-                          <AlertDialogAction>Close</AlertDialogAction>
-                        </AlertDialogFooter>
-                      </AlertDialogContent>
-                    </AlertDialog>
-                </TableCell>
-              </TableRow>
-            )})}
+                          <AlertDialogFooter>
+                            <AlertDialogAction>Close</AlertDialogAction>
+                          </AlertDialogFooter>
+                        </AlertDialogContent>
+                      </AlertDialog>
+                  </TableCell>
+                </TableRow>
+              )})
+            )}
           </TableBody>
         </Table>
       </div>

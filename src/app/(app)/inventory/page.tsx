@@ -5,9 +5,10 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { PlusCircle } from 'lucide-react';
 import { useMedicines } from '@/context/medicine-context';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function InventoryPage() {
-  const { medicines } = useMedicines();
+  const { medicines, isLoaded } = useMedicines();
   const userListings = medicines.filter(m => m.listedBy === 'User' && new Date(m.expiryDate) > new Date());
 
   return (
@@ -27,7 +28,11 @@ export default function InventoryPage() {
         </Button>
       </div>
       
-      {userListings.length > 0 ? (
+      {!isLoaded ? (
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {[...Array(4)].map((_, i) => <Skeleton key={i} className="h-[400px] w-full" />)}
+        </div>
+      ) : userListings.length > 0 ? (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {userListings.map((medicine) => (
             <MedicineCard key={medicine.id} medicine={medicine} showActions={true} />
