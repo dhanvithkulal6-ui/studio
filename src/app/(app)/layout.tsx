@@ -87,7 +87,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </SidebarContent>
         <SidebarFooter className='p-4'>
            <p className="text-xs text-sidebar-foreground/70 group-data-[collapsible=icon]:hidden">
-            © {isMounted ? new Date().getFullYear() : '...'} LifeCare Hub
+            © 2024 LifeCare Hub
            </p>
         </SidebarFooter>
       </Sidebar>
